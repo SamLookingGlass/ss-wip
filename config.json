@@ -1,0 +1,6 @@
+{
+  "model": "gpt-6-luna",
+  "temperature": 0,
+  "reasoning_effort": "none",
+  "max_steps": 12
+}

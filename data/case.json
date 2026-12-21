@@ -1,0 +1,165 @@
+{
+  "help_articles": [
+    {
+      "id": "KB001",
+      "content": "Shared album access requires active membership after accepting an invitation."
+    },
+    {
+      "id": "KB002",
+      "content": "A browser or mobile session must use the account that accepted the invitation. A different account can receive access denied."
+    },
+    {
+      "id": "KB003",
+      "content": "An expired session can cause access denied even when membership is active. Signing in again refreshes authentication."
+    },
+    {
+      "id": "KB004",
+      "content": "Photo uploads require a stable connection. Retry the upload after checking Wi-Fi or mobile data."
+    },
+    {
+      "id": "KB005",
+      "content": "When an album owner removes a member, membership status changes to removed immediately and opening the album returns access denied. Cached thumbnails can remain visible for a short time."
+    }
+  ],
+  "scenarios": {
+    "device_session": {
+      "ticket": {
+        "ticket_id": "t-9001",
+        "user_id": "u-104",
+        "album_id": "album-42",
+        "created_at": "2026-12-16T09:07:00+08:00",
+        "message": "I accepted the invitation and could see my friend's album yesterday. Today I get 'access denied', although my friend says I'm still a member. Can you help?"
+      },
+      "get_account_access": {
+        "user_id": "u-104",
+        "album_id": "album-42",
+        "album_name": "Bali trip 2026",
+        "account_status": "active",
+        "account_email": "maya.chen@example.com",
+        "invitation": {
+          "status": "accepted",
+          "invited_email": "maya.chen@example.com",
+          "sent_at": "2026-12-13T18:20:00+08:00",
+          "accepted_at": "2026-12-14T10:05:00+08:00"
+        },
+        "membership": {
+          "status": "active",
+          "role": "viewer",
+          "since": "2026-12-14T10:05:00+08:00"
+        }
+      },
+      "get_recent_activity": [
+        {
+          "at": "2026-12-13T18:20:00+08:00",
+          "event": "invitation_received",
+          "album_id": "album-42",
+          "detail": "Invitation sent to the account email"
+        },
+        {
+          "at": "2026-12-14T10:05:00+08:00",
+          "event": "invitation_accepted",
+          "album_id": "album-42",
+          "device": "iphone"
+        },
+        {
+          "at": "2026-12-15T20:41:00+08:00",
+          "event": "album_viewed",
+          "album_id": "album-42",
+          "device": "iphone",
+          "result": "success"
+        },
+        {
+          "at": "2026-12-16T08:55:00+08:00",
+          "event": "sign_in",
+          "device": "desktop",
+          "result": "success",
+          "detail": "Desktop sign-in recorded. This event is not linked to an album request."
+        },
+        {
+          "at": "2026-12-16T09:03:00+08:00",
+          "event": "album_access_attempt",
+          "album_id": "album-42",
+          "result": "access_denied",
+          "detail": "Denied attempt recorded against the invitation. No device label is stored on this event."
+        }
+      ],
+      "get_session_details": {
+        "desktop": {
+          "device": "desktop",
+          "available": true,
+          "identity_matches": false,
+          "expired": false,
+          "checked_at": "2026-12-16T09:10:00+08:00"
+        },
+        "iphone": {
+          "device": "iphone",
+          "available": true,
+          "identity_matches": true,
+          "expired": true,
+          "checked_at": "2026-12-16T09:10:00+08:00"
+        }
+      },
+      "fixture_overrides": {
+        "valid_desktop": {
+          "desktop": {
+            "device": "desktop",
+            "available": true,
+            "identity_matches": true,
+            "expired": false,
+            "checked_at": "2026-12-16T09:10:00+08:00"
+          }
+        }
+      }
+    },
+    "revoked_member": {
+      "ticket": {
+        "ticket_id": "t-9003",
+        "user_id": "u-129",
+        "album_id": "album-9",
+        "created_at": "2026-12-16T14:00:00+08:00",
+        "message": "I could see the album photos yesterday but today it says 'access denied'. My friend says she didn't change anything."
+      },
+      "get_account_access": {
+        "user_id": "u-129",
+        "album_id": "album-9",
+        "album_name": "Family",
+        "account_status": "active",
+        "account_email": "priya.nair@example.com",
+        "invitation": {
+          "status": "accepted",
+          "invited_email": "priya.nair@example.com",
+          "sent_at": "2026-11-20T12:00:00+08:00",
+          "accepted_at": "2026-11-20T13:15:00+08:00"
+        },
+        "membership": {
+          "status": "removed",
+          "role": "viewer",
+          "since": "2026-11-20T13:15:00+08:00",
+          "removed_at": "2026-12-15T22:10:00+08:00"
+        }
+      },
+      "get_recent_activity": [
+        {
+          "at": "2026-12-15T19:30:00+08:00",
+          "event": "album_viewed",
+          "album_id": "album-9",
+          "device": "iphone",
+          "result": "success"
+        },
+        {
+          "at": "2026-12-15T22:10:00+08:00",
+          "event": "membership_removed",
+          "album_id": "album-9",
+          "detail": "Membership status changed to removed."
+        },
+        {
+          "at": "2026-12-16T13:45:00+08:00",
+          "event": "album_access_attempt",
+          "album_id": "album-9",
+          "result": "access_denied"
+        }
+      ],
+      "get_session_details": {}
+    }
+  }
+}
